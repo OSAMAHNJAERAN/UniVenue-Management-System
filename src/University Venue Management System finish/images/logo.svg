@@ -1,0 +1,7 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="8" fill="#1e3a8a"/>
+  <path d="M8 12h24v16H8V12z" fill="#ffffff"/>
+  <path d="M10 14h20v2H10v-2zm0 4h20v2H10v-2zm0 4h20v2H10v-2zm0 4h20v2H10v-2z" fill="#1e3a8a"/>
+  <circle cx="32" cy="8" r="4" fill="#dc2626"/>
+  <text x="32" y="12" font-family="Arial" font-size="6" fill="white" text-anchor="middle">U</text>
+</svg>

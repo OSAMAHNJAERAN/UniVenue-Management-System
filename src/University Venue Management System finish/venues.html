@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Venues - UniVenue</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal-fix.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+               <img src="images/mmu-logo.png" alt="MMU Venue Logo" width="40" height="40">
+                MMU Venue
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="venues.html" class="active">Venues</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <!-- Auth buttons will be managed by JavaScript -->
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Browse University Venues</h1>
+            <p>Find and book the perfect space for your event or class</p>
+        </div>
+    </section>
+
+    <!-- Venue Listing Section -->
+    <section class="venue-listing" style="margin-top: 0;">
+        <div class="features-container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Search Venues</label>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search by name or location..." onkeyup="searchVenues(this.value)">
+                </div>
+                <div class="filter-group">
+                    <label>Venue Type</label>
+                    <select class="form-control" id="filterType">
+                        <option value="">All Types</option>
+                        <option value="auditorium">Auditorium</option>
+                        <option value="classroom">Classroom</option>
+                        <option value="laboratory">Laboratory</option>
+                        <option value="conference">Conference Room</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Capacity</label>
+                    <select class="form-control" id="filterCapacity">
+                        <option value="">Any Capacity</option>
+                        <option value="50">Up to 50</option>
+                        <option value="100">50-100</option>
+                        <option value="200">100-200</option>
+                        <option value="201">200+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date</label>
+                    <input type="date" class="form-control" id="filterDate">
+                </div>
+                <button class="btn btn-primary" onclick="filterVenues()">Apply Filters</button>
+                <button class="btn btn-secondary" onclick="clearFilters()">Clear</button>
+            </div>
+            
+            <div class="venues-grid" id="venuesGrid">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals (same as index.html) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('login')">×</button>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to manage your venue bookings</p>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="your.email@university.edu">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select name="userType" required>
+                        <option value="">Select User Type</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit">Login</button>
+                <p class="text-center mt-3">Demo: Use any .edu email and password "demo123"</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('signup')">×</button>
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <p>Join our venue management system</p>
+            </div>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="your.email@university.edu">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Create a strong password">
+                </div>
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select name="userType" required>
+                        <option value="">Select User Type</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('booking')">×</button>
+            <div class="modal-header">
+                <h2>Book Venue</h2>
+                <p>Fill in the details to reserve this space</p>
+            </div>
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <input type="hidden" name="venueId" id="bookingVenueId">
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" name="eventName" required placeholder="e.g., Annual Tech Conference">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Start Time</label>
+                    <input type="time" name="startTime" required>
+                </div>
+                <div class="form-group">
+                    <label>End Time</label>
+                    <input type="time" name="endTime" required>
+                </div>
+                <div class="form-group">
+                    <label>Expected Attendees</label>
+                    <input type="number" name="attendees" required placeholder="Number of attendees">
+                </div>
+                <div class="form-group">
+                    <label>Additional Requirements</label>
+                    <input type="text" name="requirements" placeholder="e.g., Projector, Microphone, etc.">
+                </div>
+                <button type="submit" class="form-submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Other modals... -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>UniVenue</h4>
+                <p style="color: #cbd5e1; margin-top: 10px;">Simplifying university venue management with modern technology.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="venues.html">Browse Venues</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 UniVenue. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/auth-new.js"></script>
+    <script src="js/venue.js"></script>
+    
+    <script>
+        // Clear filters
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterCapacity').value = '';
+            document.getElementById('filterDate').value = '';
+            loadVenues();
+        }
+        
+        // Load venues on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVenues();
+        });
+    </script>
+</body>
+</html>

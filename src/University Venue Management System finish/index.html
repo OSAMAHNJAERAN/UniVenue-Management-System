@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMU Venue - University Venue Management System</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/mmu-logo.png">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal-fix.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <img src="images/mmu-logo.png" alt="MMU Venue Logo" width="40" height="40">
+                MMU Venue
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="venues.html">Venues</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-login" onclick="openModal('login')">Login</button>
+                <button class="btn btn-signup" onclick="openModal('signup')">Sign Up</button>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Transform Your University Venue Management</h1>
+                <p>Say goodbye to complex spreadsheets and manual bookings. Our all-in-one platform simplifies venue management for universities, making it easy to book, manage, and optimize your campus spaces.</p>
+                <div class="hero-buttons">
+                    <a href="venues.html" class="btn btn-primary">Browse Venues</a>
+                    <a href="venues.html" class="btn btn-secondary">View All Venues</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="venue-showcase">
+                    <div class="showcase-header">
+                        <h3>Available Venues</h3>
+                    </div>
+                    <div class="venue-grid" id="showcaseVenues">
+                        <!-- Dynamically populated with clickable venues -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>Powerful Features for Modern Universities</h2>
+                <p>Everything you need to manage your campus venues efficiently</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Real-Time Availability</h3>
+                    <p>View and update venue availability instantly. Our calendar system shows real-time status of all campus spaces, preventing double bookings and conflicts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile-Friendly Booking</h3>
+                    <p>Book venues on the go with our responsive design. Access the system from any device, anywhere on campus, making last-minute bookings a breeze.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics & Reports</h3>
+                    <p>Generate detailed reports on venue usage, popular time slots, and booking patterns. Make data-driven decisions to optimize space utilization.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Smart Notifications</h3>
+                    <p>Receive instant notifications for booking confirmations, changes, and reminders. Keep all stakeholders informed automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Access Control</h3>
+                    <p>Role-based access ensures only authorized personnel can manage venues. Students, faculty, and admin have appropriate permissions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Integrated Payments</h3>
+                    <p>Process venue rental payments securely online. Support multiple payment methods and automatic invoicing for seamless transactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue Listing Section -->
+    <section class="venue-listing" id="venues">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>Browse Available Venues</h2>
+                <p>Find the perfect space for your event or class</p>
+            </div>
+            
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Venue Type</label>
+                    <select class="form-control" id="filterType">
+                        <option value="">All Types</option>
+                        <option value="auditorium">Auditorium</option>
+                        <option value="classroom">Classroom</option>
+                        <option value="laboratory">Laboratory</option>
+                        <option value="conference">Conference Room</option>
+                        <option value="sports">Sports Hall</option>
+                        <option value="library">Library Room</option>
+                        <option value="theater">Theater</option>
+                        <option value="seminar">Seminar Room</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Capacity</label>
+                    <select class="form-control" id="filterCapacity">
+                        <option value="">Any Capacity</option>
+                        <option value="25">Up to 25</option>
+                        <option value="50">25-50</option>
+                        <option value="100">50-100</option>
+                        <option value="200">100-200</option>
+                        <option value="500">200-500</option>
+                        <option value="501">500+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date</label>
+                    <input type="date" class="form-control" id="filterDate">
+                </div>
+                <button class="btn btn-primary" onclick="filterVenues()">Search</button>
+            </div>
+            
+            <div class="venues-grid" id="venuesGrid">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('login')">×</button>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to manage your venue bookings</p>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="your.email@mmu.edu.my">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="form-submit">Login</button>
+                <p class="text-center mt-3">Don't have an account? <a href="#" onclick="closeModal('login'); openModal('signup');">Sign up here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('signup')">×</button>
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <p>Join our venue management system</p>
+            </div>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="your.email@mmu.edu.my">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Create a strong password (min 6 characters)">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirmPassword" required placeholder="Confirm your password">
+                </div>
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select name="userType" required>
+                        <option value="">Select User Type</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Department (Optional)</label>
+                    <input type="text" name="department" placeholder="e.g., Computer Science">
+                </div>
+                <div class="form-group">
+                    <label>Phone (Optional)</label>
+                    <input type="tel" name="phone" placeholder="+60 12-345 6789">
+                </div>
+                <button type="submit" class="form-submit">Create Account</button>
+                <p class="text-center mt-3">Already have an account? <a href="#" onclick="closeModal('signup'); openModal('login');">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('booking')">×</button>
+            <div class="modal-header">
+                <h2>Book Venue</h2>
+                <p>Fill in the details to reserve this space</p>
+            </div>
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <input type="hidden" name="venueId" id="bookingVenueId">
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" name="eventName" required placeholder="e.g., Annual Tech Conference">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Start Time</label>
+                    <input type="time" name="startTime" required>
+                </div>
+                <div class="form-group">
+                    <label>End Time</label>
+                    <input type="time" name="endTime" required>
+                </div>
+                <div class="form-group">
+                    <label>Expected Attendees</label>
+                    <input type="number" name="attendees" required placeholder="Number of attendees">
+                </div>
+                <div class="form-group">
+                    <label>Additional Requirements</label>
+                    <input type="text" name="requirements" placeholder="e.g., Projector, Microphone, etc.">
+                </div>
+                <button type="submit" class="form-submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Demo Modal -->
+    <div class="modal" id="demoModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('demo')">×</button>
+            <div class="modal-header">
+                <h2>Schedule a Demo</h2>
+                <p>See how MMU Venue can transform your campus</p>
+            </div>
+            <form id="demoForm" onsubmit="handleDemo(event)">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" name="name" required placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                    <label>University</label>
+                    <input type="text" name="university" required placeholder="University Name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="work.email@mmu.edu.my">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" name="phone" required placeholder="+60 12-345 6789">
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" name="preferredDate" required>
+                </div>
+                <button type="submit" class="form-submit">Request Demo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>MMU Venue</h4>
+                <p style="color: rgba(255, 255, 255, 0.8); margin-top: 10px;">Simplifying university venue management with modern technology for Multimedia University.</p>
+                <div style="margin-top: 20px;">
+                    <p style="color: rgba(255, 255, 255, 0.8);">© 2024 MMU Venue. All rights reserved.</p>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="venues.html">Browse Venues</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:info@mmuvenue.edu.my">info@mmuvenue.edu.my</a></li>
+                    <li><a href="tel:+60387878000">+60 3-8787 8000</a></li>
+                    <li><a href="#">Persiaran Multimedia, 63100 Cyberjaya</a></li>
+                    <li><a href="#">Selangor, Malaysia</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Built with Love for Multimedia University</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/venue.js"></script>
+    <script src="js/auth-new.js"></script>
+
+    <script>
+    // Force load all venues on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof loadVenues === 'function') {
+            loadVenues();
+            console.log('Forced venue loading complete');
+        }
+    });
+    </script>
+</body>
+</html>
