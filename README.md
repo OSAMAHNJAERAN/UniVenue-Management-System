@@ -20,7 +20,7 @@ The **UniVenue Management System** is an intuitive web platform developed to res
 
 ## 📷 Screenshots
 
-![Venue Management System](assets/venue_management.png)
+![Venue Management System](media/venue_system.png)
 *Figure 1: Venue booking portal displaying available rooms, schedules, and active reservations.*
 
 ## 📂 Project Structure
