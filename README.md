@@ -1,4 +1,6 @@
-# 🏟️ UniVenue Management System
+﻿# 🏟️ UniVenue Management System
+
+### 📘 Course Project: TWT6223-WEB TECHNIQUES AND APPLICATION
 
 [![Stack: LAMP](https://img.shields.io/badge/Stack-LAMP-E34F26?style=for-the-badge&logo=linux)]()
 [![Language: PHP](https://img.shields.io/badge/Language-PHP-777BB4?style=for-the-badge&logo=php)](https://php.net/)
